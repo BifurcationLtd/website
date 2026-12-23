@@ -72,4 +72,6 @@
 # - github.token    → use GITHUB_TOKEN env var instead
 
 sync:
-    remote: "git+ssh://git@gitlab.com/bifurcation/website.git"
+    remote: "https://dolt-hub.bifurcation.bg:8080/website"
+
+# remote: "git+ssh://git@gitlab.com/bifurcation/website.git"
