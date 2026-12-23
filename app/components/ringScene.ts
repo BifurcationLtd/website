@@ -77,6 +77,7 @@ export function ringScene(): Scene {
     settle(shape) {
       folds = [0, 1, 2].map(() => randomFold(0, visibleReach(shape)));
       time = 3;
+      next = 4;
     },
     draw: (c, shape) => draw(c, shape, time, folds),
   };

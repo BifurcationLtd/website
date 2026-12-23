@@ -4,7 +4,7 @@ import { Turing } from "./turing";
 /** Страната на една клетка в пиксели; петната са на около 9 клетки едно от друго. */
 const CELL = 5;
 const STEPS_PER_SECOND = 180;
-/** Един цикъл от шарка през еднородност и обратно, в секунди. */
+/** Един цикъл от шарка през еднородност и обратно, в секунди (преди забавянето в Backdrop). */
 const PERIOD = 80;
 /** Нива на активатора, по които се чертаят контурите, и плътността им. */
 const LEVELS = [
@@ -50,7 +50,11 @@ export function turingScene(): Scene {
   const modelFor = ({ h, radius }: Shape) => {
     const cols = Math.ceil(radius / CELL) + 1;
     const rows = Math.ceil(Math.min(h, 2 * radius) / CELL) + 1;
-    if (model?.cols !== cols || model.rows !== rows) model = new Turing(cols, rows);
+    if (model?.cols !== cols || model.rows !== rows) {
+      // Новият модел е еднороден; без тези стъпки първата шарка би се чакала дълго.
+      model = new Turing(cols, rows);
+      for (let i = 0; i < 900; i++) model.step(excessAt(time));
+    }
     return model;
   };
 
@@ -62,8 +66,7 @@ export function turingScene(): Scene {
       for (; owed >= 1; owed--) m.step(excessAt(time));
     },
     settle(shape) {
-      const m = modelFor(shape);
-      for (let i = 0; i < 2000; i++) m.step(excessAt(0));
+      modelFor(shape);
     },
     draw(c, shape) {
       const m = modelFor(shape);

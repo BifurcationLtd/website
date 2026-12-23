@@ -3,7 +3,7 @@ export type Shape = { w: number; h: number; radius: number; centerY: number };
 
 export type Scene = {
   advance(seconds: number, shape: Shape): void;
-  /** Готово състояние за неподвижна рисунка, когато системата иска по-малко движение. */
+  /** Готово състояние: начало на движението или неподвижна рисунка, ако системата иска така. */
   settle(shape: Shape): void;
   /** Цветът вече е зададен в контекста. */
   draw(c: CanvasRenderingContext2D, shape: Shape): void;

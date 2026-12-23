@@ -1,7 +1,10 @@
 import { useEffect, useRef } from "react";
 import { ringScene } from "./ringScene";
-import { shapeOf } from "./scene";
+import { type Scene, shapeOf } from "./scene";
 import { turingScene } from "./turingScene";
+
+/** Скоростта на времето във фона: умишлено бавна, за да не отвлича от текста. */
+const SPEED = 1 / 6;
 
 /** Живият фон вдясно: полукръг с гънки в светлата тема, шарка на Тюринг в тъмната. */
 export function Backdrop() {
@@ -14,11 +17,11 @@ export function Backdrop() {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const dark = window.matchMedia("(prefers-color-scheme: dark)");
     const scenes = { light: ringScene(), dark: turingScene() };
+    const settled = new Set<Scene>();
     let last = 0;
     let frame = 0;
 
-    /** seconds е изминалото време; без него сцената застава в готово състояние. */
-    const render = (seconds?: number) => {
+    const render = (seconds: number) => {
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
       const dpr = window.devicePixelRatio || 1;
@@ -31,8 +34,13 @@ export function Backdrop() {
       const style = getComputedStyle(canvas);
       const scene = style.colorScheme === "dark" ? scenes.dark : scenes.light;
       const shape = shapeOf(w, h);
-      if (seconds === undefined) scene.settle(shape);
-      else scene.advance(seconds, shape);
+      // Започва с готова рисунка, защото при тази скорост първата би се чакала дълго.
+      if (!settled.has(scene) || still.matches) {
+        scene.settle(shape);
+        settled.add(scene);
+      } else {
+        scene.advance(seconds * SPEED, shape);
+      }
       c.setTransform(dpr, 0, 0, dpr, 0, 0);
       c.clearRect(0, 0, w, h);
       c.strokeStyle = style.color;
@@ -49,7 +57,7 @@ export function Backdrop() {
     const start = () => {
       cancelAnimationFrame(frame);
       if (still.matches) {
-        render();
+        render(0);
       } else {
         last = performance.now();
         frame = requestAnimationFrame(tick);
@@ -57,7 +65,7 @@ export function Backdrop() {
     };
     // Когато има движение, следващият кадър сам взима новия размер и тема.
     const refresh = () => {
-      if (still.matches) render();
+      if (still.matches) render(0);
     };
 
     start();
