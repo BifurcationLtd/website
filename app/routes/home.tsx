@@ -1,4 +1,3 @@
-import { Mark } from "../components/Mark";
 import { langOf, texts, useLang } from "../i18n";
 import type { Route } from "./+types/home";
 
@@ -16,7 +15,6 @@ export default function Home() {
         <p className="lead">{t.lead}</p>
         <p>{t.contactBefore}<a href="mailto:office@bifurcation.bg">{t.contactLink}</a>.</p>
       </div>
-      <Mark />
     </div>
   );
 }

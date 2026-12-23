@@ -1,5 +1,6 @@
 import { Link, NavLink, Outlet } from "react-router";
 import { Mark } from "../components/Mark";
+import { Backdrop } from "../components/Backdrop";
 import { toggleTheme } from "../components/theme";
 import { localPath, otherLangPath, useLang } from "../i18n";
 
@@ -11,6 +12,7 @@ export default function Site() {
   const isHome = pathname === "/" || /^\/en\/?$/.test(pathname);
   return (
     <>
+      <Backdrop />
       <header className="site-header">
         <a className="skip-link" href="#main">{t.skip}</a>
         <div className="wrap">
