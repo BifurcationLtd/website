@@ -4,7 +4,7 @@ import { type Scene, shapeOf } from "./scene";
 import { turingScene } from "./turingScene";
 
 /** Скоростта на времето във фона: умишлено бавна, за да не отвлича от текста. */
-const SPEED = 1 / 6;
+const SPEED = 1.25 / 6;
 
 /** Живият фон вдясно: полукръг с гънки в светлата тема, шарка на Тюринг в тъмната. */
 export function Backdrop() {

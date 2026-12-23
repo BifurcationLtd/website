@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
 import type { Route } from "./+types/root";
+import { Backdrop } from "./components/Backdrop";
 import { themeScript } from "./components/theme";
 import { localPath, useLang } from "./i18n";
 import "./styles/global.css";
@@ -33,7 +34,13 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  // Фонът е тук, а не в site.tsx: всеки език има своя рамка и смяната му би го създала наново.
+  return (
+    <>
+      <Backdrop />
+      <Outlet />
+    </>
+  );
 }
 
 export function HydrateFallback() {
