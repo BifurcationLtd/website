@@ -1,0 +1,110 @@
+/* Генериран файл: не редактирай. Източник: ../design/tokens.json, команда: npm run design */
+:root {
+  color-scheme: light;
+  --paper: #F1EEE6;
+  --surface: #FBF9F4;
+  --sunken: #E8E4D9;
+  --ink: #101C3F;
+  --heading: #101C3F;
+  --ink-muted: #54596B;
+  --line: #D8D3C6;
+  --control: #7A7D89;
+  --brand: #2E4C96;
+  --brand-strong: #101C3F;
+  --on-brand: #F1EEE6;
+  --brand-tint: #DFE2EC;
+  --accent: #A4461F;
+  --on-accent: #FFFFFF;
+  --accent-ink: #A4461F;
+  --deep: #101C3F;
+  --on-deep: #F1EEE6;
+  --success: #1F7A45;
+  --danger: #B3261E;
+  --series-1: #2E4C96;
+  --series-2: #D06A00;
+  --series-3: #007A5E;
+  --series-4: #8B2FC9;
+  --series-5: #8A7500;
+  --series-6: #C02C6B;
+  --font-sans: "Sofia Sans", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+  --text-display: 800 48px/52px var(--font-sans);
+  --text-h1: 800 34px/40px var(--font-sans);
+  --text-h2: 700 26px/32px var(--font-sans);
+  --text-h3: 700 20px/26px var(--font-sans);
+  --text-body: 400 17px/27px var(--font-sans);
+  --text-small: 400 14px/20px var(--font-sans);
+  --text-label: 600 13px/18px var(--font-sans);
+  --text-report: 400 17px/28px var(--font-serif);
+  --text-code: 400 14px/22px var(--font-mono);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 64px;
+  --radius-sm: 3px;
+  --radius-md: 6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+  --paper: #0B0B0C;
+  --surface: #151517;
+  --sunken: #1D1D20;
+  --ink: #F1EEE6;
+  --heading: #D4FF3A;
+  --ink-muted: #A5A197;
+  --line: #2C2C30;
+  --control: #77756E;
+  --brand: #D4FF3A;
+  --brand-strong: #E6FF8A;
+  --on-brand: #0B0B0C;
+  --brand-tint: #232B0D;
+  --accent: #D4FF3A;
+  --on-accent: #0B0B0C;
+  --accent-ink: #D4FF3A;
+  --deep: #000000;
+  --on-deep: #F1EEE6;
+  --success: #6FD197;
+  --danger: #FF8A80;
+  --series-1: #86A800;
+  --series-2: #A968E0;
+  --series-3: #00A578;
+  --series-4: #D2751F;
+  --series-5: #5B8BE0;
+  --series-6: #DB5A8F;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0B0B0C;
+  --surface: #151517;
+  --sunken: #1D1D20;
+  --ink: #F1EEE6;
+  --heading: #D4FF3A;
+  --ink-muted: #A5A197;
+  --line: #2C2C30;
+  --control: #77756E;
+  --brand: #D4FF3A;
+  --brand-strong: #E6FF8A;
+  --on-brand: #0B0B0C;
+  --brand-tint: #232B0D;
+  --accent: #D4FF3A;
+  --on-accent: #0B0B0C;
+  --accent-ink: #D4FF3A;
+  --deep: #000000;
+  --on-deep: #F1EEE6;
+  --success: #6FD197;
+  --danger: #FF8A80;
+  --series-1: #86A800;
+  --series-2: #A968E0;
+  --series-3: #00A578;
+  --series-4: #D2751F;
+  --series-5: #5B8BE0;
+  --series-6: #DB5A8F;
+}

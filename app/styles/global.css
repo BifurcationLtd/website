@@ -1,0 +1,110 @@
+@import "./tokens.css";
+
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("../fonts/SofiaSans.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("../fonts/SofiaSans-Italic.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Code Pro";
+  src: url("../fonts/SourceCodePro.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--paper);
+  color: var(--ink);
+  font: var(--text-body);
+}
+
+h1, h2, h3 { margin: 0; color: var(--heading); text-wrap: balance; }
+h1 { font: var(--text-h1); }
+h2 { font: var(--text-h2); }
+h3 { font: var(--text-h3); }
+p { margin: 0; }
+code, pre { font: var(--text-code); }
+
+a { color: var(--brand); text-underline-offset: 3px; }
+a:hover { color: var(--brand-strong); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+.wrap { width: min(100% - 2 * var(--space-5), 1080px); margin-inline: auto; }
+
+.skip-link { position: absolute; left: var(--space-4); top: -100px; }
+.skip-link:focus { top: var(--space-4); z-index: 1; padding: var(--space-3); background: var(--surface); }
+
+/* Заглавна лента */
+.site-header { background: var(--deep); color: var(--on-deep); }
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-3);
+}
+.site-header :focus-visible { outline-color: var(--on-deep); }
+.site-header a { color: inherit; text-decoration: none; }
+.site-header nav { display: flex; gap: var(--space-5); margin-left: auto; }
+.site-header nav a { padding-block: var(--space-2); border-bottom: 2px solid transparent; }
+.site-header nav a:hover, .site-header nav a[aria-current="page"] { border-color: currentColor; }
+.site-tools { display: flex; align-items: center; gap: var(--space-4); }
+.site-tools a:hover { text-decoration: underline; }
+.wordmark { display: flex; align-items: center; gap: var(--space-2); font-weight: 800; }
+.wordmark svg { width: 44px; height: 44px; }
+.wordmark svg g { stroke-width: 4; } /* в малък размер оригиналната линия почти изчезва */
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.theme-toggle:hover { border-color: currentColor; }
+.theme-toggle svg { width: 20px; height: 20px; }
+
+@media (max-width: 720px) {
+  .site-tools { margin-left: auto; }
+  .site-header .wordmark { width: 100%; }
+  .site-header nav { margin-left: 0; }
+}
+
+/* Страници */
+.page { display: grid; align-content: start; gap: var(--space-4); padding-block: var(--space-7); }
+.hero { display: grid; align-items: center; gap: var(--space-6); padding-block: var(--space-7); }
+.hero h1 { font: var(--text-display); }
+.hero .lead { font: var(--text-h3); max-width: 28em; }
+.hero-text { display: grid; gap: var(--space-5); }
+.hero > svg { width: min(100%, 380px); height: auto; color: var(--brand); justify-self: center; }
+@media (min-width: 800px) { .hero { grid-template-columns: 3fr 2fr; } }
+
+/* Футър */
+.site-footer { border-top: 1px solid var(--line); color: var(--ink-muted); font: var(--text-small); }
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-5);
+}

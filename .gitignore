@@ -1,4 +1,5 @@
-_site
+build
+.react-router
 .DS_Store
 node_modules
 .turbo

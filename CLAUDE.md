@@ -1,6 +1,36 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Проект
+
+Уеб сайтът на „Бифуркация“ ЕООД: React 19 + TypeScript, React Router в режим framework върху Vite. Няма сървър (`ssr: false`): при build всяка страница става готов HTML. Няма CI или настроено публикуване.
+
+```bash
+npm run dev         # локален сървър с презареждане
+npm run build       # статичен сайт в build/client/ (това се публикува, не build/server/)
+npm run preview     # преглед на готовия build
+npm run typecheck   # генерира и типовете ./+types/* на страниците
+npm run lint
+npm test            # всички тестове; един: npx vitest run app/components/theme.test.ts
+npm run design      # обновява app/styles/tokens.css от ../design/tokens.json
+```
+
+## Структура
+
+- Два езика: български на `/`, английски на `/en`. Езикът идва само от адреса; всички текстове са в `app/i18n.ts`, а TypeScript не допуска липсващ превод. Вътрешните връзки минават през `localPath(lang, "/about")`.
+- Нова страница: файл в `app/routes/`, ред в `pages` в `app/routes.ts` (важи и за двата езика), връзка в `app/routes/site.tsx`. Страници без параметри се генерират автоматично; пътища с параметри трябва да се добавят в `prerender` в `react-router.config.ts`.
+- Кодът на страниците се изпълнява и при build в Node: `window`, `document` и `localStorage` само в ефекти и обработчици. `action` и `headers` не са позволени, защото няма сървър.
+- `app/root.tsx` е HTML рамката и страницата за грешки, `app/routes/site.tsx` е лентата и футърът (извън `root.tsx`, за да няма разминаване при hydration на `__spa-fallback.html`); `app/routes/not-found.tsx` е страницата за ненамерен адрес. Хостингът трябва да връща `__spa-fallback.html` (със статус 404) за непознати адреси.
+- `app/styles/tokens.css` е генериран, не го редактирай. В CSS ползвай само променливите оттам (`var(--brand)`, `var(--space-4)`, `var(--text-h1)`).
+- Тема: „Нощна“ е светлата, „Лайм“ е тъмната. По подразбиране следва системата; бутонът записва избора в `localStorage` и слага `data-theme` на `<html>`. Скрипт в `<head>` го прилага преди първото рисуване.
+- Шрифтовете в `app/fonts/` са WOFF2 от `../design/fonts/`, съкратени до латиница и кирилица. Не ползвай Google Fonts.
+- `../design/` е извън това хранилище; нужна е само за `npm run design`, не и за build.
+- TypeScript е на 6.0, защото `typescript-eslint` още не поддържа 7.
+
 ## Дизайн система на Бифуркация
 - Цветове и типография: ../design/tokens.json (палитри „Нощна“ и „Лайм“)
-- Quarto тема: копирай от ../design/quarto/, не измисляй нови цветове
+- Не измисляй нови цветове
 - Графики: ../design/charts/bifurcation.R и bifurcation.py
 - Лога: ../design/logo/new/
 - Лаймът (#D4FF3A) е само върху черен или много тъмен фон
